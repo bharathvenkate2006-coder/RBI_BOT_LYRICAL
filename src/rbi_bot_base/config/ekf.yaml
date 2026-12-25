@@ -1,0 +1,14 @@
+rbi_bot_ekf:
+  ros__parameters:
+    frequency: 50.0
+    two_d_mode: true          # flat warehouse floor
+    publish_tf: true          # odom -> base_footprint; nobody else may publish it
+    odom_frame: odom
+    world_frame: odom
+    base_link_frame: base_footprint
+    sensor_timeout: 0.2
+    # x y z, roll pitch yaw, vx vy vz, vroll vpitch vyaw, ax ay az
+    odom0: /wheel_odom        # forward speed, no sideways speed, turn rate
+    odom0_config: [false, false, false, false, false, false, true, true, false, false, false, true, false, false, false]
+    imu0: /imu/data           # turn rate; much better than the wheels
+    imu0_config: [false, false, false, false, false, false, false, false, false, false, false, true, false, false, false]

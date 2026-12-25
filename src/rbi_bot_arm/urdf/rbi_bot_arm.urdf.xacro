@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!-- the rbi_bot model plus what ros2_control needs to know about the arm -->
+<robot name="rbi_bot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find rbi_bot_description)/urdf/rbi_bot.urdf.xacro"/>
+  <ros2_control name="rbi_bot_arm" type="system">
+    <hardware><plugin>rbi_bot_arm/ArmHardware</plugin></hardware>
+    <xacro:macro name="controlled" params="name">
+      <joint name="${name}"><command_interface name="position"/><state_interface name="position"/><state_interface name="velocity"/></joint>
+    </xacro:macro>
+    <xacro:controlled name="arm_joint1"/>
+    <xacro:controlled name="arm_joint2"/>
+    <xacro:controlled name="arm_joint3"/>
+    <xacro:controlled name="arm_joint4"/>
+    <xacro:controlled name="finger_front_joint"/>
+    <xacro:controlled name="finger_rear_joint"/>
+  </ros2_control>
+</robot>

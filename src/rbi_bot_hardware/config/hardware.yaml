@@ -1,0 +1,21 @@
+# UNTESTED. Ports and limits of the real rbi_bot. Sizes and sensor places are in rbi_bot_description/config/calibration.yaml.
+rbi_bot_driver:
+  ros__parameters:
+    wheel_port: /dev/rbi_wheels      # fixed names, see 99-rbi-bot.rules
+    arm_port: /dev/rbi_arm           # empty: no arm fitted
+    command_timeout: 0.3             # s without /cmd_vel_out before the wheels get zero
+rbi_bot_lidar2d:
+  ros__parameters:
+    channel_type: serial
+    serial_port: /dev/rbi_lidar
+    serial_baudrate: 1000000         # RPLIDAR S2: 1000000, A2M12: 256000
+    frame_id: lidar2d_link
+    inverted: false
+    angle_compensate: true
+rbi_bot_camera:
+  ros__parameters:
+    device: /dev/video0
+    width: 640
+    height: 480
+    rate: 15.0
+    calibration: ''                  # file written by camera_calibration; empty: no camera_info, low obstacles are not seen

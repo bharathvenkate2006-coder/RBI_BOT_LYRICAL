@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!-- Made by generate_warehouse.py. Moved by traffic_node.py; it hovers a little, so gravity is off. -->
+<sdf version="1.8">
+  <model name="transport_amr_2">
+    <link name="body">
+      <gravity>false</gravity>
+      <inertial><pose>0 0 0.79 0 0 0</pose><mass>180</mass><inertia><ixx>159.38</ixx><iyy>164.78</iyy><izz>24.60</izz></inertia></inertial>
+      <visual name="v"><geometry><mesh><uri>model://rbi_bot_warehouse/meshes/transport_amr_2.obj</uri></mesh></geometry></visual>
+      <collision name="c0"><pose>0 0 0.82 0 0 0</pose><geometry><box><size>1.0 0.8 1.52</size></box></geometry></collision>
+    </link>
+    <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+      <topic>/traffic/transport_amr_2/cmd_vel</topic>
+    </plugin>
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>world</odom_frame><robot_base_frame>transport_amr_2</robot_base_frame>
+      <odom_topic>/traffic/transport_amr_2/pose</odom_topic><tf_topic>/traffic/transport_amr_2/tf</tf_topic><odom_publish_frequency>20</odom_publish_frequency>
+    </plugin>
+  </model>
+</sdf>

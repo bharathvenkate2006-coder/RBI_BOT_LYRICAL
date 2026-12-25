@@ -1,0 +1,29 @@
+# ros2_control for the rbi_bot arm and gripper
+controller_manager:
+  ros__parameters:
+    update_rate: 50
+    arm_controller: {type: joint_trajectory_controller/JointTrajectoryController}
+    gripper_controller: {type: joint_trajectory_controller/JointTrajectoryController}
+arm_controller:
+  ros__parameters:
+    joints: [arm_joint1, arm_joint2, arm_joint3, arm_joint4]
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]
+    state_publish_rate: 20.0
+    action_monitor_rate: 20.0
+    allow_partial_joints_goal: false
+    constraints:
+      stopped_velocity_tolerance: 0.05
+      goal_time: 3.0
+      # farther from the plan than this: blocked, stopped or pushed. The movement ends and the arm stays where it is.
+      arm_joint1: {trajectory: 0.25, goal: 0.03}
+      arm_joint2: {trajectory: 0.25, goal: 0.03}
+      arm_joint3: {trajectory: 0.25, goal: 0.03}
+      arm_joint4: {trajectory: 0.25, goal: 0.03}
+gripper_controller:      # no tolerances: with a box between them the fingers never reach their goal, they press
+  ros__parameters:
+    joints: [finger_front_joint, finger_rear_joint]
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]
+    state_publish_rate: 20.0
+    action_monitor_rate: 20.0

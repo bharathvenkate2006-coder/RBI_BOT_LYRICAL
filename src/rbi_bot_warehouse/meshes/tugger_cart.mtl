@@ -1,0 +1,45 @@
+newmtl lime
+Ka 0.550 0.800 0.120
+Kd 0.550 0.800 0.120
+Ks 0.05 0.05 0.05
+Ns 10
+
+newmtl steel
+Ka 0.550 0.570 0.600
+Kd 0.550 0.570 0.600
+Ks 0.05 0.05 0.05
+Ns 10
+
+newmtl dark
+Ka 0.100 0.100 0.110
+Kd 0.100 0.100 0.110
+Ks 0.05 0.05 0.05
+Ns 10
+
+newmtl rubber
+Ka 0.050 0.050 0.050
+Kd 0.050 0.050 0.050
+Ks 0.05 0.05 0.05
+Ns 10
+
+newmtl carton1
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd carton1.png
+
+newmtl carton2
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd carton2.png
+
+newmtl carton3
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd carton3.png
+

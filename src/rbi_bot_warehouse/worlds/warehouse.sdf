@@ -1,0 +1,163 @@
+<?xml version="1.0"?>
+<!-- Made by generate_warehouse.py; do not edit. The roof is open, so the Gazebo window can look inside. -->
+<sdf version="1.8">
+  <world name="warehouse">
+    <physics name="1ms" type="ignored"><max_step_size>0.001</max_step_size><real_time_factor>1.0</real_time_factor></physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors"><render_engine>ogre2</render_engine></plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact"/>
+    <scene><ambient>0.65 0.65 0.65 1</ambient><background>0.70 0.74 0.78 1</background><shadows>true</shadows></scene>
+    <light type="directional" name="sun">
+      <pose>0 0 12 0 0 0</pose><diffuse>0.75 0.75 0.72 1</diffuse><specular>0.1 0.1 0.1 1</specular>
+      <direction>-0.25 0.35 -0.9</direction><cast_shadows>true</cast_shadows>
+    </light>
+    <model name="floor">
+      <static>true</static>
+      <link name="link"><collision name="floor"><geometry><plane><normal>0 0 1</normal><size>80 60</size></plane></geometry></collision></link>
+    </model>
+    <model name="building">
+      <static>true</static>
+      <link name="link">
+        <visual name="building"><geometry><mesh><uri>model://rbi_bot_warehouse/meshes/building.obj</uri></mesh></geometry></visual>
+        <visual name="racks"><geometry><mesh><uri>model://rbi_bot_warehouse/meshes/racks.obj</uri></mesh></geometry></visual>
+        <visual name="goods"><geometry><mesh><uri>model://rbi_bot_warehouse/meshes/goods.obj</uri></mesh></geometry></visual>
+        <visual name="machines"><geometry><mesh><uri>model://rbi_bot_warehouse/meshes/machines.obj</uri></mesh></geometry></visual>
+        <visual name="roof"><cast_shadows>false</cast_shadows><geometry><mesh><uri>model://rbi_bot_warehouse/meshes/roof.obj</uri></mesh></geometry></visual>
+        <collision name="rack_A"><pose>-1.200 15.450 1.035 0 0 0</pose><geometry><box><size>21.700 1.100 2.070</size></box></geometry></collision>
+        <collision name="rack_A_guard_1"><pose>-12.100 15.450 0.200 0 0 0</pose><geometry><box><size>0.100 1.100 0.400</size></box></geometry></collision>
+        <collision name="rack_A_guard_2"><pose>9.700 15.450 0.200 0 0 0</pose><geometry><box><size>0.100 1.100 0.400</size></box></geometry></collision>
+        <collision name="rack_B"><pose>-1.200 14.350 1.035 0 0 0</pose><geometry><box><size>21.700 1.100 2.070</size></box></geometry></collision>
+        <collision name="rack_B_guard_1"><pose>-12.100 14.350 0.200 0 0 0</pose><geometry><box><size>0.100 1.100 0.400</size></box></geometry></collision>
+        <collision name="rack_B_guard_2"><pose>9.700 14.350 0.200 0 0 0</pose><geometry><box><size>0.100 1.100 0.400</size></box></geometry></collision>
+        <collision name="rack_C"><pose>-2.550 9.250 1.035 0 0 0</pose><geometry><box><size>19.000 1.100 2.070</size></box></geometry></collision>
+        <collision name="rack_C_guard_1"><pose>-12.100 9.250 0.200 0 0 0</pose><geometry><box><size>0.100 1.100 0.400</size></box></geometry></collision>
+        <collision name="rack_C_guard_2"><pose>7.000 9.250 0.200 0 0 0</pose><geometry><box><size>0.100 1.100 0.400</size></box></geometry></collision>
+        <collision name="rack_D"><pose>-2.550 8.150 1.035 0 0 0</pose><geometry><box><size>19.000 1.100 2.070</size></box></geometry></collision>
+        <collision name="rack_D_guard_1"><pose>-12.100 8.150 0.200 0 0 0</pose><geometry><box><size>0.100 1.100 0.400</size></box></geometry></collision>
+        <collision name="rack_D_guard_2"><pose>7.000 8.150 0.200 0 0 0</pose><geometry><box><size>0.100 1.100 0.400</size></box></geometry></collision>
+        <collision name="rack_E"><pose>0.150 5.050 1.035 0 0 0</pose><geometry><box><size>19.000 1.100 2.070</size></box></geometry></collision>
+        <collision name="rack_E_guard_1"><pose>-9.400 5.050 0.200 0 0 0</pose><geometry><box><size>0.100 1.100 0.400</size></box></geometry></collision>
+        <collision name="rack_E_guard_2"><pose>9.700 5.050 0.200 0 0 0</pose><geometry><box><size>0.100 1.100 0.400</size></box></geometry></collision>
+        <collision name="rack_F"><pose>0.150 3.950 1.035 0 0 0</pose><geometry><box><size>19.000 1.100 2.070</size></box></geometry></collision>
+        <collision name="rack_F_guard_1"><pose>-9.400 3.950 0.200 0 0 0</pose><geometry><box><size>0.100 1.100 0.400</size></box></geometry></collision>
+        <collision name="rack_F_guard_2"><pose>9.700 3.950 0.200 0 0 0</pose><geometry><box><size>0.100 1.100 0.400</size></box></geometry></collision>
+        <collision name="rack_G"><pose>-1.200 -1.150 1.035 0 0 0</pose><geometry><box><size>21.700 1.100 2.070</size></box></geometry></collision>
+        <collision name="rack_G_guard_1"><pose>-12.100 -1.150 0.200 0 0 0</pose><geometry><box><size>0.100 1.100 0.400</size></box></geometry></collision>
+        <collision name="rack_G_guard_2"><pose>9.700 -1.150 0.200 0 0 0</pose><geometry><box><size>0.100 1.100 0.400</size></box></geometry></collision>
+        <collision name="rack_H"><pose>-1.200 -2.250 1.035 0 0 0</pose><geometry><box><size>21.700 1.100 2.070</size></box></geometry></collision>
+        <collision name="rack_H_guard_1"><pose>-12.100 -2.250 0.200 0 0 0</pose><geometry><box><size>0.100 1.100 0.400</size></box></geometry></collision>
+        <collision name="rack_H_guard_2"><pose>9.700 -2.250 0.200 0 0 0</pose><geometry><box><size>0.100 1.100 0.400</size></box></geometry></collision>
+        <collision name="rack_J"><pose>-3.900 -5.350 1.035 0 0 0</pose><geometry><box><size>16.300 1.100 2.070</size></box></geometry></collision>
+        <collision name="rack_J_guard_1"><pose>-12.100 -5.350 0.200 0 0 0</pose><geometry><box><size>0.100 1.100 0.400</size></box></geometry></collision>
+        <collision name="rack_J_guard_2"><pose>4.300 -5.350 0.200 0 0 0</pose><geometry><box><size>0.100 1.100 0.400</size></box></geometry></collision>
+        <collision name="rack_K"><pose>-3.900 -6.450 1.035 0 0 0</pose><geometry><box><size>16.300 1.100 2.070</size></box></geometry></collision>
+        <collision name="rack_K_guard_1"><pose>-12.100 -6.450 0.200 0 0 0</pose><geometry><box><size>0.100 1.100 0.400</size></box></geometry></collision>
+        <collision name="rack_K_guard_2"><pose>4.300 -6.450 0.200 0 0 0</pose><geometry><box><size>0.100 1.100 0.400</size></box></geometry></collision>
+        <collision name="rack_L"><pose>0.150 -11.550 1.035 0 0 0</pose><geometry><box><size>19.000 1.100 2.070</size></box></geometry></collision>
+        <collision name="rack_L_guard_1"><pose>-9.400 -11.550 0.200 0 0 0</pose><geometry><box><size>0.100 1.100 0.400</size></box></geometry></collision>
+        <collision name="rack_L_guard_2"><pose>9.700 -11.550 0.200 0 0 0</pose><geometry><box><size>0.100 1.100 0.400</size></box></geometry></collision>
+        <collision name="rack_M"><pose>0.150 -12.650 1.035 0 0 0</pose><geometry><box><size>19.000 1.100 2.070</size></box></geometry></collision>
+        <collision name="rack_M_guard_1"><pose>-9.400 -12.650 0.200 0 0 0</pose><geometry><box><size>0.100 1.100 0.400</size></box></geometry></collision>
+        <collision name="rack_M_guard_2"><pose>9.700 -12.650 0.200 0 0 0</pose><geometry><box><size>0.100 1.100 0.400</size></box></geometry></collision>
+        <collision name="wall_n"><pose>0.000 20.100 5.000 0 0 0</pose><geometry><box><size>60.400 0.200 10.000</size></box></geometry></collision>
+        <collision name="wall_s"><pose>0.000 -20.100 5.000 0 0 0</pose><geometry><box><size>60.400 0.200 10.000</size></box></geometry></collision>
+        <collision name="wall_e"><pose>30.100 0.000 5.000 0 0 0</pose><geometry><box><size>0.200 40.000 10.000</size></box></geometry></collision>
+        <collision name="wall_w"><pose>-30.100 0.000 5.000 0 0 0</pose><geometry><box><size>0.200 40.000 10.000</size></box></geometry></collision>
+        <collision name="office"><pose>-26.500 17.250 3.200 0 0 0</pose><geometry><box><size>7.000 5.500 6.400</size></box></geometry></collision>
+        <collision name="cube"><pose>22.500 13.500 2.700 0 0 0</pose><geometry><box><size>11.000 9.000 5.400</size></box></geometry></collision>
+        <collision name="conveyor_main"><pose>22.500 3.600 0.400 0 0 0</pose><geometry><box><size>11.000 0.800 0.800</size></box></geometry></collision>
+        <collision name="conveyor_feed_1"><pose>19.000 6.500 0.400 0 0 0</pose><geometry><box><size>0.800 5.000 0.800</size></box></geometry></collision>
+        <collision name="conveyor_feed_2"><pose>26.000 6.500 0.400 0 0 0</pose><geometry><box><size>0.800 5.000 0.800</size></box></geometry></collision>
+        <collision name="conveyor_chute_1"><pose>18.500 2.200 0.400 0 0 0</pose><geometry><box><size>0.700 2.000 0.800</size></box></geometry></collision>
+        <collision name="conveyor_chute_2"><pose>22.500 2.200 0.400 0 0 0</pose><geometry><box><size>0.700 2.000 0.800</size></box></geometry></collision>
+        <collision name="conveyor_chute_3"><pose>26.500 2.200 0.400 0 0 0</pose><geometry><box><size>0.700 2.000 0.800</size></box></geometry></collision>
+        <collision name="table_1"><pose>18.500 0.400 0.375 0 0 0</pose><geometry><box><size>1.800 0.800 0.750</size></box></geometry></collision>
+        <collision name="table_1_carton"><pose>18.600 0.550 0.900 0 0 0</pose><geometry><box><size>0.400 0.400 0.300</size></box></geometry></collision>
+        <collision name="table_2"><pose>22.500 0.400 0.375 0 0 0</pose><geometry><box><size>1.800 0.800 0.750</size></box></geometry></collision>
+        <collision name="table_2_carton"><pose>22.600 0.550 0.900 0 0 0</pose><geometry><box><size>0.400 0.400 0.300</size></box></geometry></collision>
+        <collision name="table_3"><pose>26.500 0.400 0.375 0 0 0</pose><geometry><box><size>1.800 0.800 0.750</size></box></geometry></collision>
+        <collision name="table_3_carton"><pose>26.600 0.550 0.900 0 0 0</pose><geometry><box><size>0.400 0.400 0.300</size></box></geometry></collision>
+        <collision name="fence_0"><pose>23.500 -9.500 1.000 0 0 0</pose><geometry><box><size>6.000 0.060 2.000</size></box></geometry></collision>
+        <collision name="fence_1"><pose>23.500 -5.000 1.000 0 0 0</pose><geometry><box><size>6.000 0.060 2.000</size></box></geometry></collision>
+        <collision name="fence_2"><pose>20.500 -7.250 1.000 0 0 0</pose><geometry><box><size>0.060 4.500 2.000</size></box></geometry></collision>
+        <collision name="fence_3"><pose>26.500 -7.250 1.000 0 0 0</pose><geometry><box><size>0.060 4.500 2.000</size></box></geometry></collision>
+        <collision name="pillar_1"><pose>-19.600 6.400 5.000 0 0 0</pose><geometry><box><size>0.400 0.400 10.000</size></box></geometry></collision>
+        <collision name="pillar_2"><pose>-19.600 -4.400 5.000 0 0 0</pose><geometry><box><size>0.400 0.400 10.000</size></box></geometry></collision>
+        <collision name="pillar_3"><pose>15.900 6.400 5.000 0 0 0</pose><geometry><box><size>0.400 0.400 10.000</size></box></geometry></collision>
+        <collision name="pillar_4"><pose>15.900 -4.400 5.000 0 0 0</pose><geometry><box><size>0.400 0.400 10.000</size></box></geometry></collision>
+        <collision name="wrapper"><pose>-14.600 6.600 1.200 0 0 0</pose><geometry><box><size>1.500 1.500 2.400</size></box></geometry></collision>
+        <collision name="shelf_unit_1"><pose>8.600 9.000 1.100 0 0 0</pose><geometry><box><size>1.600 0.600 2.200</size></box></geometry></collision>
+        <collision name="shelf_unit_2"><pose>6.400 -5.900 1.100 0 0 0</pose><geometry><box><size>1.600 0.600 2.200</size></box></geometry></collision>
+        <collision name="bin_1"><pose>-4.000 -19.500 0.450 0 0 0</pose><geometry><box><size>1.200 0.700 0.900</size></box></geometry></collision>
+        <collision name="bin_2"><pose>-2.600 -19.500 0.450 0 0 0</pose><geometry><box><size>1.200 0.700 0.900</size></box></geometry></collision>
+        <collision name="empty_pallets_1"><pose>4.000 -19.300 0.825 0 0 0</pose><geometry><box><size>1.200 1.000 1.650</size></box></geometry></collision>
+        <collision name="empty_pallets_2"><pose>5.600 -19.300 0.525 0 0 0</pose><geometry><box><size>1.200 1.000 1.050</size></box></geometry></collision>
+        <collision name="dock_pallet_1"><pose>-28.000 -7.500 0.475 0 0 0</pose><geometry><box><size>1.000 1.200 0.950</size></box></geometry></collision>
+        <collision name="dock_pallet_2"><pose>-28.000 -2.500 0.675 0 0 0</pose><geometry><box><size>1.000 1.200 1.350</size></box></geometry></collision>
+        <collision name="dock_pallet_3"><pose>-28.000 2.500 0.075 0 0 0</pose><geometry><box><size>1.000 1.200 0.150</size></box></geometry></collision>
+        <collision name="dock_pallet_4"><pose>-28.000 7.500 0.875 0 0 0</pose><geometry><box><size>1.000 1.200 1.750</size></box></geometry></collision>
+        <collision name="dock_pallet_5"><pose>-26.600 7.500 0.475 0 0 0</pose><geometry><box><size>1.000 1.200 0.950</size></box></geometry></collision>
+        <collision name="charger_1"><pose>-29.000 -19.800 0.600 0 0 0</pose><geometry><box><size>0.600 0.300 1.200</size></box></geometry></collision>
+        <collision name="charger_2"><pose>-27.500 -19.800 0.600 0 0 0</pose><geometry><box><size>0.600 0.300 1.200</size></box></geometry></collision>
+        <collision name="charger_3"><pose>-26.000 -19.800 0.600 0 0 0</pose><geometry><box><size>0.600 0.300 1.200</size></box></geometry></collision>
+        <collision name="charger_4"><pose>-24.500 -19.800 0.600 0 0 0</pose><geometry><box><size>0.600 0.300 1.200</size></box></geometry></collision>
+        <collision name="charger_5"><pose>-23.000 -19.800 0.600 0 0 0</pose><geometry><box><size>0.600 0.300 1.200</size></box></geometry></collision>
+        <collision name="charger_6"><pose>-21.500 -19.800 0.600 0 0 0</pose><geometry><box><size>0.600 0.300 1.200</size></box></geometry></collision>
+        <collision name="pod_0_0"><pose>19.000 -13.600 1.100 0 0 0</pose><geometry><box><size>0.950 0.950 2.200</size></box></geometry></collision>
+        <collision name="pod_0_1"><pose>19.000 -14.700 1.100 0 0 0</pose><geometry><box><size>0.950 0.950 2.200</size></box></geometry></collision>
+        <collision name="pod_0_2"><pose>19.000 -18.200 1.100 0 0 0</pose><geometry><box><size>0.950 0.950 2.200</size></box></geometry></collision>
+        <collision name="pod_0_3"><pose>19.000 -19.300 1.100 0 0 0</pose><geometry><box><size>0.950 0.950 2.200</size></box></geometry></collision>
+        <collision name="pod_1_0"><pose>20.100 -13.600 1.100 0 0 0</pose><geometry><box><size>0.950 0.950 2.200</size></box></geometry></collision>
+        <collision name="pod_1_1"><pose>20.100 -14.700 1.100 0 0 0</pose><geometry><box><size>0.950 0.950 2.200</size></box></geometry></collision>
+        <collision name="pod_1_2"><pose>20.100 -18.200 1.100 0 0 0</pose><geometry><box><size>0.950 0.950 2.200</size></box></geometry></collision>
+        <collision name="pod_1_3"><pose>20.100 -19.300 1.100 0 0 0</pose><geometry><box><size>0.950 0.950 2.200</size></box></geometry></collision>
+        <collision name="pod_2_0"><pose>21.200 -13.600 1.100 0 0 0</pose><geometry><box><size>0.950 0.950 2.200</size></box></geometry></collision>
+        <collision name="pod_2_1"><pose>21.200 -14.700 1.100 0 0 0</pose><geometry><box><size>0.950 0.950 2.200</size></box></geometry></collision>
+        <collision name="pod_2_2"><pose>21.200 -18.200 1.100 0 0 0</pose><geometry><box><size>0.950 0.950 2.200</size></box></geometry></collision>
+        <collision name="pod_2_3"><pose>21.200 -19.300 1.100 0 0 0</pose><geometry><box><size>0.950 0.950 2.200</size></box></geometry></collision>
+        <collision name="pod_3_0"><pose>24.700 -13.600 1.100 0 0 0</pose><geometry><box><size>0.950 0.950 2.200</size></box></geometry></collision>
+        <collision name="pod_3_1"><pose>24.700 -14.700 1.100 0 0 0</pose><geometry><box><size>0.950 0.950 2.200</size></box></geometry></collision>
+        <collision name="pod_3_2"><pose>24.700 -18.200 1.100 0 0 0</pose><geometry><box><size>0.950 0.950 2.200</size></box></geometry></collision>
+        <collision name="pod_3_3"><pose>24.700 -19.300 1.100 0 0 0</pose><geometry><box><size>0.950 0.950 2.200</size></box></geometry></collision>
+        <collision name="pod_4_0"><pose>25.800 -13.600 1.100 0 0 0</pose><geometry><box><size>0.950 0.950 2.200</size></box></geometry></collision>
+        <collision name="pod_4_1"><pose>25.800 -14.700 1.100 0 0 0</pose><geometry><box><size>0.950 0.950 2.200</size></box></geometry></collision>
+        <collision name="pod_4_2"><pose>25.800 -18.200 1.100 0 0 0</pose><geometry><box><size>0.950 0.950 2.200</size></box></geometry></collision>
+        <collision name="pod_4_3"><pose>25.800 -19.300 1.100 0 0 0</pose><geometry><box><size>0.950 0.950 2.200</size></box></geometry></collision>
+        <collision name="pod_5_0"><pose>26.900 -13.600 1.100 0 0 0</pose><geometry><box><size>0.950 0.950 2.200</size></box></geometry></collision>
+        <collision name="pod_5_1"><pose>26.900 -14.700 1.100 0 0 0</pose><geometry><box><size>0.950 0.950 2.200</size></box></geometry></collision>
+        <collision name="pod_5_2"><pose>26.900 -18.200 1.100 0 0 0</pose><geometry><box><size>0.950 0.950 2.200</size></box></geometry></collision>
+        <collision name="pod_5_3"><pose>26.900 -19.300 1.100 0 0 0</pose><geometry><box><size>0.950 0.950 2.200</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="small_box_1">
+      <pose>17.8 0.12 0.81 0 0 0</pose>
+      <link name="link">
+        <inertial><mass>0.2</mass><inertia><ixx>0.00025</ixx><iyy>0.00025</iyy><izz>0.00012</izz></inertia></inertial>
+        <collision name="c"><geometry><box><size>0.06 0.06 0.11</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+        <visual name="v"><geometry><box><size>0.06 0.06 0.11</size></box></geometry><material><ambient>.8 .1 .1 1</ambient><diffuse>.8 .1 .1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="small_box_2">
+      <pose>18.05 0.12 0.81 0 0 0</pose>
+      <link name="link">
+        <inertial><mass>0.2</mass><inertia><ixx>0.00025</ixx><iyy>0.00025</iyy><izz>0.00012</izz></inertia></inertial>
+        <collision name="c"><geometry><box><size>0.06 0.06 0.11</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+        <visual name="v"><geometry><box><size>0.06 0.06 0.11</size></box></geometry><material><ambient>.1 .5 .2 1</ambient><diffuse>.1 .5 .2 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="small_box_3">
+      <pose>18.3 0.12 0.81 0 0 0</pose>
+      <link name="link">
+        <inertial><mass>0.2</mass><inertia><ixx>0.00025</ixx><iyy>0.00025</iyy><izz>0.00012</izz></inertia></inertial>
+        <collision name="c"><geometry><box><size>0.06 0.06 0.11</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+        <visual name="v"><geometry><box><size>0.06 0.06 0.11</size></box></geometry><material><ambient>.1 .3 .8 1</ambient><diffuse>.1 .3 .8 1</diffuse></material></visual>
+      </link>
+    </model>
+  </world>
+</sdf>

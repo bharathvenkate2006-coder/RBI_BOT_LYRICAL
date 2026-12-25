@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(rbi_bot_mapping_lidar2d NONE)
+find_package(ament_cmake REQUIRED)
+install(FILES README.md DESTINATION share/${PROJECT_NAME})
+install(DIRECTORY launch config DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/moving_lidar2d.py scripts/low_obstacles.py scripts/map_merger.py DESTINATION lib/${PROJECT_NAME})
+ament_package()

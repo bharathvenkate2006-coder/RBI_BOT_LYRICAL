@@ -1,0 +1,8 @@
+rbi_bot_safety:
+  ros__parameters:
+    max_linear: 0.8        # m/s
+    max_angular: 0.8       # rad/s
+    command_timeout: 0.5   # s without a drive command before stopping
+    arm_speed: 0.6         # rad/s, fastest arm joint
+    drive_only_stowed: true   # with the arm out rbi_bot does not drive
+    rate: 50.0             # Hz

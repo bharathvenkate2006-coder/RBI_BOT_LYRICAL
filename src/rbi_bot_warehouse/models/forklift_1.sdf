@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- Made by generate_warehouse.py. Moved by traffic_node.py; it hovers a little, so gravity is off. -->
+<sdf version="1.8">
+  <model name="forklift_1">
+    <link name="body">
+      <gravity>false</gravity>
+      <inertial><pose>0 0 1.04 0 0 0</pose><mass>3800</mass><inertia><ixx>5936.11</ixx><iyy>9584.11</iyy><izz>4560.00</izz></inertia></inertial>
+      <visual name="v"><geometry><mesh><uri>model://rbi_bot_warehouse/meshes/forklift_1.obj</uri></mesh></geometry></visual>
+      <collision name="c0"><pose>-0.6 0 1.08 0 0 0</pose><geometry><box><size>2.3 1.2 2.0</size></box></geometry></collision>
+      <collision name="c1"><pose>1.2 0 0.6 0 0 0</pose><geometry><box><size>1.2 1.0 1.0</size></box></geometry></collision>
+    </link>
+    <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+      <topic>/traffic/forklift_1/cmd_vel</topic>
+    </plugin>
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>world</odom_frame><robot_base_frame>forklift_1</robot_base_frame>
+      <odom_topic>/traffic/forklift_1/pose</odom_topic><tf_topic>/traffic/forklift_1/tf</tf_topic><odom_publish_frequency>20</odom_publish_frequency>
+    </plugin>
+  </model>
+</sdf>

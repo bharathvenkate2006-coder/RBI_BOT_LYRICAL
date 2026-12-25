@@ -1,0 +1,225 @@
+newmtl floor
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd floor.png
+
+newmtl panel
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd panel.png
+
+newmtl wall_1
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd wall_1.png
+
+newmtl wall_2
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd wall_2.png
+
+newmtl wall_3
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd wall_3.png
+
+newmtl wall_4
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd wall_4.png
+
+newmtl wall_5
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd wall_5.png
+
+newmtl wall_6
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd wall_6.png
+
+newmtl wall_7
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd wall_7.png
+
+newmtl wall_8
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd wall_8.png
+
+newmtl wall_9
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd wall_9.png
+
+newmtl wall_10
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd wall_10.png
+
+newmtl wall_11
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd wall_11.png
+
+newmtl wall_12
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd wall_12.png
+
+newmtl wall_13
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd wall_13.png
+
+newmtl wall_14
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd wall_14.png
+
+newmtl wall_15
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd wall_15.png
+
+newmtl wall_16
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd wall_16.png
+
+newmtl white
+Ka 0.900 0.900 0.880
+Kd 0.900 0.900 0.880
+Ks 0.05 0.05 0.05
+Ns 10
+
+newmtl steel
+Ka 0.550 0.570 0.600
+Kd 0.550 0.570 0.600
+Ks 0.05 0.05 0.05
+Ns 10
+
+newmtl glass
+Ka 0.300 0.420 0.480
+Kd 0.300 0.420 0.480
+Ks 0.05 0.05 0.05
+Ns 10
+
+newmtl dark
+Ka 0.100 0.100 0.110
+Kd 0.100 0.100 0.110
+Ks 0.05 0.05 0.05
+Ns 10
+
+newmtl hazard
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd hazard.png
+
+newmtl red
+Ka 0.800 0.100 0.080
+Kd 0.800 0.100 0.080
+Ks 0.05 0.05 0.05
+Ns 10
+
+newmtl sign_dock1
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_dock1.png
+
+newmtl lime
+Ka 0.550 0.800 0.120
+Kd 0.550 0.800 0.120
+Ks 0.05 0.05 0.05
+Ns 10
+
+newmtl sign_dock2
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_dock2.png
+
+newmtl sign_dock3
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_dock3.png
+
+newmtl sign_dock4
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_dock4.png
+
+newmtl sign_dock5
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_dock5.png
+
+newmtl sign_charging
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_charging.png
+
+newmtl sign_packing
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_packing.png
+
+newmtl screen
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd screen.png
+

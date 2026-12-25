@@ -1,0 +1,70 @@
+newmtl lift_yellow
+Ka 0.960 0.700 0.040
+Kd 0.960 0.700 0.040
+Ks 0.05 0.05 0.05
+Ns 10
+
+newmtl dark
+Ka 0.100 0.100 0.110
+Kd 0.100 0.100 0.110
+Ks 0.05 0.05 0.05
+Ns 10
+
+newmtl hazard
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd hazard.png
+
+newmtl rubber
+Ka 0.050 0.050 0.050
+Kd 0.050 0.050 0.050
+Ks 0.05 0.05 0.05
+Ns 10
+
+newmtl lamp
+Ka 1.000 0.450 0.000
+Kd 1.000 0.450 0.000
+Ks 0.05 0.05 0.05
+Ns 10
+Ke 1.000 0.450 0.000
+
+newmtl steel
+Ka 0.550 0.570 0.600
+Kd 0.550 0.570 0.600
+Ks 0.05 0.05 0.05
+Ns 10
+
+newmtl white
+Ka 0.900 0.900 0.880
+Kd 0.900 0.900 0.880
+Ks 0.05 0.05 0.05
+Ns 10
+
+newmtl wood_dark
+Ka 0.550 0.400 0.240
+Kd 0.550 0.400 0.240
+Ks 0.05 0.05 0.05
+Ns 10
+
+newmtl wood
+Ka 0.720 0.540 0.330
+Kd 0.720 0.540 0.330
+Ks 0.05 0.05 0.05
+Ns 10
+
+newmtl carton3
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd carton3.png
+
+newmtl carton1
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd carton1.png
+

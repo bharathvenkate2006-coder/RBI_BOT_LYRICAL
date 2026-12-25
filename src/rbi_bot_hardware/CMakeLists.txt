@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(rbi_bot_hardware NONE)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY config launch firmware DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/robot_driver.py scripts/camera_driver.py scripts/link.py DESTINATION lib/${PROJECT_NAME})
+ament_package()

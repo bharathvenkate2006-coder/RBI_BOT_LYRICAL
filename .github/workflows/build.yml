@@ -1,0 +1,44 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lyrical:
+    name: ROS 2 Lyrical, Ubuntu 26.04
+    runs-on: ubuntu-latest
+    container: ros:lyrical-ros-base
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install dependencies
+        run: |
+          apt-get update
+          apt-get install -y sudo
+          ./install.sh
+
+      - name: Build
+        run: |
+          source /opt/ros/lyrical/setup.bash
+          colcon build --continue-on-error --event-handlers console_cohesion+
+
+      # Finds missing packages and Python errors in the launch files. It does not start the simulation.
+      - name: Load launch files
+        run: |
+          source install/setup.bash
+          for file in src/*/launch/*.launch.py; do
+            package=$(echo "$file" | cut -d/ -f2)
+            echo "$package $(basename "$file")"
+            ros2 launch "$package" "$(basename "$file")" --show-args > /dev/null
+          done

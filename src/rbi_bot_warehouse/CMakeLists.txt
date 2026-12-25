@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(rbi_bot_warehouse NONE)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY worlds meshes models launch DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/traffic_node.py scripts/warehouse_layout.py DESTINATION lib/${PROJECT_NAME})
+ament_package()

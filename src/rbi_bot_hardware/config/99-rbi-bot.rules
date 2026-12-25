@@ -1,0 +1,4 @@
+# UNTESTED. Copy to /etc/udev/rules.d/. Find each serial number with: udevadm info -a /dev/ttyUSB0 | grep '{serial}'
+SUBSYSTEM=="tty", ATTRS{serial}=="WHEEL_BOARD_SERIAL", SYMLINK+="rbi_wheels", MODE="0660", GROUP="dialout"
+SUBSYSTEM=="tty", ATTRS{serial}=="ARM_BOARD_SERIAL", SYMLINK+="rbi_arm", MODE="0660", GROUP="dialout"
+SUBSYSTEM=="tty", ATTRS{serial}=="LIDAR_SERIAL", SYMLINK+="rbi_lidar", MODE="0660", GROUP="dialout"

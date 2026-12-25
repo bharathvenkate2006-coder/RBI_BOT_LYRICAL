@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- Made by generate_warehouse.py. Moved by traffic_node.py; it hovers a little, so gravity is off. -->
+<sdf version="1.8">
+  <model name="tugger">
+    <link name="body">
+      <gravity>false</gravity>
+      <inertial><pose>0 0 0.60 0 0 0</pose><mass>420</mass><inertia><ixx>224.00</ixx><iyy>280.35</iyy><izz>101.15</izz></inertia></inertial>
+      <visual name="v"><geometry><mesh><uri>model://rbi_bot_warehouse/meshes/tugger.obj</uri></mesh></geometry></visual>
+      <collision name="c0"><pose>0 0 0.32 0 0 0</pose><geometry><box><size>1.5 0.8 0.5</size></box></geometry></collision>
+      <collision name="c1"><pose>0.3 0 0.85 0 0 0</pose><geometry><box><size>0.24 0.5 0.7</size></box></geometry></collision>
+    </link>
+    <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+      <topic>/traffic/tugger/cmd_vel</topic>
+    </plugin>
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>world</odom_frame><robot_base_frame>tugger</robot_base_frame>
+      <odom_topic>/traffic/tugger/pose</odom_topic><tf_topic>/traffic/tugger/tf</tf_topic><odom_publish_frequency>20</odom_publish_frequency>
+    </plugin>
+  </model>
+</sdf>

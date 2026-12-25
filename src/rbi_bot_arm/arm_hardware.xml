@@ -1,0 +1,5 @@
+<library path="rbi_bot_arm_hardware">
+  <class name="rbi_bot_arm/ArmHardware" type="rbi_bot_arm::ArmHardware" base_class_type="hardware_interface::SystemInterface">
+    <description>Joints of rbi_bot through topics: /joint_states in, /arm_cmd to the safety node out</description>
+  </class>
+</library>

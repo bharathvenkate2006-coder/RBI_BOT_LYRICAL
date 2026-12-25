@@ -1,0 +1,263 @@
+<?xml version="1.0"?>
+<!-- rbi_bot. x forward, y left, z up. Metres, kilograms, radians. 20 % bigger than the original
+     model; masses are estimates (original x 1.44): weigh the real parts. -->
+<robot name="rbi_bot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- sensors to simulate: all, or one of camera, lidar2d, lidar3d (saves graphics power) -->
+  <xacro:arg name="sensors" default="all"/>
+  <!-- second, small depth camera looking back, to see vehicles that come from behind -->
+  <xacro:arg name="rear_camera" default="false"/>
+  <xacro:property name="active" value="$(arg sensors)"/>
+  <xacro:property name="cal" value="${xacro.load_yaml('$(find rbi_bot_description)/config/calibration.yaml')}"/>
+  <xacro:macro name="pose" params="of"><origin xyz="${' '.join(str(v) for v in cal[of]['xyz'])}" rpy="${' '.join(str(v) for v in cal[of]['rpy'])}"/></xacro:macro>
+
+  <link name="base_footprint"/>
+  <joint name="base_joint" type="fixed"><parent link="base_footprint"/><child link="base_link"/></joint>
+  <link name="base_link">
+    <inertial><origin xyz="0 0 0.144"/><mass value="115.2"/><inertia ixx="4.888159" iyy="8.963489" izz="12.745735" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><geometry><mesh filename="package://rbi_bot_description/meshes/base_link.dae" scale="1.2 1.2 1.2"/></geometry></visual>
+    <collision name="bumper"><origin xyz="0 0 0.0672" rpy="0 0 0"/><geometry><box size="0.96 0.552 0.0696"/></geometry></collision>
+    <collision name="shell"><origin xyz="0 0 0.192" rpy="0 0 0"/><geometry><box size="0.936 0.528 0.18"/></geometry></collision>
+    <collision name="deck"><origin xyz="0 0 0.351" rpy="0 0 0"/><geometry><box size="0.96 0.696 0.018"/></geometry></collision>
+    <collision name="caster0"><origin xyz="0.324 0.21 0.075" rpy="0 0 0"/><geometry><sphere radius="0.075"/></geometry></collision>
+    <collision name="caster1"><origin xyz="0.324 -0.21 0.075" rpy="0 0 0"/><geometry><sphere radius="0.075"/></geometry></collision>
+    <collision name="caster2"><origin xyz="-0.324 0.21 0.075" rpy="0 0 0"/><geometry><sphere radius="0.075"/></geometry></collision>
+    <collision name="caster3"><origin xyz="-0.324 -0.21 0.075" rpy="0 0 0"/><geometry><sphere radius="0.075"/></geometry></collision>
+  </link>
+  <link name="left_wheel">
+    <inertial><origin xyz="0 0 0"/><mass value="3.6"/><inertia ixx="0.013561" iyy="0.024966" izz="0.013561" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><geometry><mesh filename="package://rbi_bot_description/meshes/left_wheel.dae" scale="1.2 1.2 1.2"/></geometry></visual>
+    <collision name="tyre"><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.12" length="0.06"/></geometry></collision>
+  </link>
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/><child link="left_wheel"/><origin xyz="0 0.3156 0.12"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+  <link name="right_wheel">
+    <inertial><origin xyz="0 0 0"/><mass value="3.6"/><inertia ixx="0.013561" iyy="0.024966" izz="0.013561" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><geometry><mesh filename="package://rbi_bot_description/meshes/right_wheel.dae" scale="1.2 1.2 1.2"/></geometry></visual>
+    <collision name="tyre"><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.12" length="0.06"/></geometry></collision>
+  </link>
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/><child link="right_wheel"/><origin xyz="0 -0.3156 0.12"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+  <link name="arm_turret">
+    <inertial><origin xyz="0 0 0.072"/><mass value="7.2"/><inertia ixx="0.034567" iyy="0.032576" izz="0.022893" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><geometry><mesh filename="package://rbi_bot_description/meshes/arm_turret.dae" scale="1.2 1.2 1.2"/></geometry></visual>
+    <collision><origin xyz="0 0 0.06" rpy="0 0 0"/><geometry><cylinder radius="0.066" length="0.12"/></geometry></collision>
+  </link>
+  <joint name="arm_joint1" type="revolute">
+    <parent link="base_link"/><child link="arm_turret"/><origin xyz="0.276 0 0.3744"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.1" upper="3.1" effort="300" velocity="1.5"/>
+    <dynamics damping="0.5"/>
+  </joint>
+  <link name="arm_link1">
+    <inertial><origin xyz="-0.066 0.108 0.24636"/><mass value="8.64"/><inertia ixx="0.253187" iyy="0.286883" izz="0.041161" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><geometry><mesh filename="package://rbi_bot_description/meshes/arm_link1.dae" scale="1.2 1.2 1.2"/></geometry></visual>
+    <collision><origin xyz="-0.066 0.108 0.24636" rpy="0 -1.8326 0"/><geometry><box size="0.51 0.06 0.0936"/></geometry></collision>
+  </link>
+  <link name="arm_link2">
+    <inertial><origin xyz="0.2316 0.036 0.0408"/><mass value="5.76"/><inertia ixx="0.017646" iyy="0.165287" izz="0.152617" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><geometry><mesh filename="package://rbi_bot_description/meshes/arm_link2.dae" scale="1.2 1.2 1.2"/></geometry></visual>
+    <collision><origin xyz="0.2316 0.036 0.0408" rpy="0 -0.1745 0"/><geometry><box size="0.4704 0.06 0.078"/></geometry></collision>
+  </link>
+  <link name="arm_link3">
+    <inertial><origin xyz="0.0534 0.102 -0.25464"/><mass value="4.32"/><inertia ixx="0.016589" iyy="0.020736" izz="0.010783" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><geometry><mesh filename="package://rbi_bot_description/meshes/arm_link3.dae" scale="1.2 1.2 1.2"/></geometry></visual>
+    <collision><origin xyz="0.02664 0.102 -0.07332" rpy="0 1.2217 0"/><geometry><box size="0.156 0.06 0.0624"/></geometry></collision>
+    <collision><origin xyz="0.0534 0.102 -0.25464" rpy="0 0 0"/><geometry><box size="0.156 0.072 0.084"/></geometry></collision>
+  </link>
+  <joint name="arm_joint2" type="revolute">
+    <parent link="arm_turret"/><child link="arm_link1"/><origin xyz="0 0 0.1296"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.2" upper="1.2" effort="400" velocity="1.0"/>
+    <dynamics damping="0.5"/>
+  </joint>
+  <joint name="arm_joint3" type="revolute">
+    <parent link="arm_link1"/><child link="arm_link2"/><origin xyz="-0.132 0 0.4926"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.5" upper="1.5" effort="300" velocity="1.2"/>
+    <dynamics damping="0.5"/>
+  </joint>
+  <joint name="arm_joint4" type="revolute">
+    <parent link="arm_link2"/><child link="arm_link3"/><origin xyz="0.4632 0 0.08172"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.8" upper="1.8" effort="100" velocity="1.5"/>
+    <dynamics damping="0.5"/>
+  </joint>
+  <link name="finger_front">
+    <inertial><origin xyz="0.06 0 -0.045"/><mass value="0.216"/><inertia ixx="0.000166" iyy="0.000145" izz="0.000021" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><geometry><mesh filename="package://rbi_bot_description/meshes/finger_front.dae" scale="1.2 1.2 1.2"/></geometry></visual>
+    <collision name="pad"><origin xyz="0.06 0 -0.045" rpy="0 0 0"/><geometry><box size="0.018 0.0264 0.09"/></geometry></collision>
+  </link>
+  <joint name="finger_front_joint" type="prismatic">
+    <parent link="arm_link3"/><child link="finger_front"/><origin xyz="0.0534 0.102 -0.29664"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.0504" upper="0" effort="60" velocity="0.12"/>
+    <dynamics damping="0.5"/>
+  </joint>
+  <link name="finger_rear">
+    <inertial><origin xyz="-0.06 0 -0.045"/><mass value="0.216"/><inertia ixx="0.000166" iyy="0.000145" izz="0.000021" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><geometry><mesh filename="package://rbi_bot_description/meshes/finger_rear.dae" scale="1.2 1.2 1.2"/></geometry></visual>
+    <collision name="pad"><origin xyz="-0.06 0 -0.045" rpy="0 0 0"/><geometry><box size="0.018 0.0264 0.09"/></geometry></collision>
+  </link>
+  <joint name="finger_rear_joint" type="prismatic">
+    <parent link="arm_link3"/><child link="finger_rear"/><origin xyz="0.0534 0.102 -0.29664"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="0" upper="0.0504" effort="60" velocity="0.12"/>
+    <dynamics damping="0.5"/>
+  </joint>
+
+  <!-- sensors; positions come from config/calibration.yaml -->
+  <xacro:macro name="camera" params="name">
+  <link name="${name}_link">
+    <inertial><mass value="0.07"/><inertia ixx="0.0002" iyy="0.0002" izz="0.0002" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><geometry><box size="0.026 0.124 0.029"/></geometry><material name="sensor_silver"><color rgba="0.75 0.77 0.80 1"/></material></visual>
+    <collision name="case"><geometry><box size="0.026 0.124 0.029"/></geometry></collision>
+  </link>
+  <joint name="${name}_joint" type="fixed"><parent link="base_link"/><child link="${name}_link"/><xacro:pose of="${name}"/></joint>
+  <link name="${name}_optical_frame"/>
+  <joint name="${name}_optical_joint" type="fixed"><parent link="${name}_link"/><child link="${name}_optical_frame"/><origin rpy="${-pi/2} 0 ${-pi/2}"/></joint>
+  </xacro:macro>
+  <xacro:camera name="camera"/>
+  <xacro:if value="$(arg rear_camera)"><xacro:camera name="camera_rear"/></xacro:if>
+  <link name="lidar2d_link">
+    <inertial><mass value="0.19"/><inertia ixx="0.0002" iyy="0.0002" izz="0.0002" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><geometry><cylinder radius="0.038" length="0.050"/></geometry><material name="sensor_black"><color rgba="0.08 0.08 0.09 1"/></material></visual>
+    <collision name="case"><geometry><cylinder radius="0.038" length="0.050"/></geometry></collision>
+  </link>
+  <joint name="lidar2d_joint" type="fixed"><parent link="base_link"/><child link="lidar2d_link"/><xacro:pose of="lidar2d"/></joint>
+  <!-- the robot with 2D lidar and RGB camera has no 3D lidar and no mast -->
+  <xacro:if value="${active != 'lidar2d'}">
+  <link name="lidar3d_link">
+    <inertial><mass value="0.27"/><inertia ixx="0.0002" iyy="0.0002" izz="0.0002" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><geometry><cylinder radius="0.035" length="0.060"/></geometry><material name="sensor_black"><color rgba="0.08 0.08 0.09 1"/></material></visual>
+    <collision name="case"><geometry><cylinder radius="0.035" length="0.060"/></geometry></collision>
+  </link>
+  <joint name="lidar3d_joint" type="fixed"><parent link="base_link"/><child link="lidar3d_link"/><xacro:pose of="lidar3d"/></joint>
+  <!-- the mast stands behind the 3D lidar and holds it from above: the lidar hangs upside down to see the floor -->
+  <link name="mast">
+    <inertial><mass value="1.2"/><inertia ixx="0.08" iyy="0.08" izz="0.001" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><origin xyz="0 0 0.460"/><geometry><box size="0.030 0.030 0.920"/></geometry><material name="sensor_silver"/></visual>
+    <visual><origin xyz="0.057 0 0.913"/><geometry><box size="0.145 0.030 0.014"/></geometry><material name="sensor_silver"/></visual>
+    <collision name="post"><origin xyz="0 0 0.460"/><geometry><box size="0.030 0.030 0.920"/></geometry></collision>
+  </link>
+  <joint name="mast_joint" type="fixed"><parent link="base_link"/><child link="mast"/><origin xyz="-0.464 0 0.386"/></joint>
+  </xacro:if>
+  <link name="imu_link"/>
+  <joint name="imu_joint" type="fixed"><parent link="base_link"/><child link="imu_link"/><xacro:pose of="imu"/></joint>
+
+  <gazebo reference="left_wheel"><mu1>1.2</mu1><mu2>1.2</mu2></gazebo>
+  <gazebo reference="right_wheel"><mu1>1.2</mu1><mu2>1.2</mu2></gazebo>
+  <gazebo reference="finger_front"><mu1>2.0</mu1><mu2>2.0</mu2></gazebo>
+  <gazebo reference="finger_rear"><mu1>2.0</mu1><mu2>2.0</mu2></gazebo>
+  <gazebo reference="base_link"><mu1>0.01</mu1><mu2>0.01</mu2></gazebo>
+
+  <!-- Gazebo simulation -->
+  <!-- simulated sensors with typical specifications; replace with the data sheets of the parts you buy
+       camera: like Intel RealSense D455, depth aligned to colour, 90 x 59 deg. Depth noise is added by sensor_noise.py -->
+  <xacro:if value="${active in ('all', 'camera')}">
+    <gazebo reference="camera_link"><sensor name="camera" type="rgbd_camera">
+      <always_on>true</always_on><update_rate>15</update_rate><topic>/sim/camera</topic><gz_frame_id>camera_optical_frame</gz_frame_id>
+      <camera><horizontal_fov>1.5708</horizontal_fov><image><width>848</width><height>480</height></image><clip><near>0.1</near><far>40</far></clip>
+        <noise><type>gaussian</type><mean>0</mean><stddev>0.007</stddev></noise></camera>
+    </sensor></gazebo>
+  </xacro:if>
+  <xacro:if value="$(arg rear_camera)">
+    <gazebo reference="camera_rear_link"><sensor name="camera_rear" type="depth_camera">
+      <always_on>true</always_on><update_rate>10</update_rate><topic>/sim/camera_rear/depth_image</topic><gz_frame_id>camera_rear_optical_frame</gz_frame_id>
+      <camera><horizontal_fov>1.5708</horizontal_fov><image><width>424</width><height>240</height><format>R_FLOAT32</format></image><clip><near>0.1</near><far>40</far></clip></camera>
+    </sensor></gazebo>
+  </xacro:if>
+  <!-- normal RGB camera without depth, like a USB webcam, 69 x 54 deg: used together with the 2D lidar -->
+  <xacro:if value="${active == 'lidar2d'}">
+    <gazebo reference="camera_link"><sensor name="camera" type="camera">
+      <always_on>true</always_on><update_rate>15</update_rate><topic>/sim/camera/image</topic><gz_frame_id>camera_optical_frame</gz_frame_id>
+      <camera><horizontal_fov>1.2</horizontal_fov><image><width>640</width><height>480</height></image><clip><near>0.1</near><far>40</far></clip>
+        <noise><type>gaussian</type><mean>0</mean><stddev>0.007</stddev></noise></camera>
+    </sensor></gazebo>
+  </xacro:if>
+  <!-- 2D lidar: 25 m class, 10 turns per second, 0.36 deg -->
+  <xacro:if value="${active in ('all', 'lidar2d')}">
+    <gazebo reference="lidar2d_link"><sensor name="lidar2d" type="gpu_lidar">
+      <always_on>true</always_on><update_rate>10</update_rate><topic>/sim/scan</topic><gz_frame_id>lidar2d_link</gz_frame_id>
+      <lidar><scan><horizontal><samples>1000</samples><min_angle>-3.14159</min_angle><max_angle>3.13531</max_angle></horizontal></scan>
+        <range><min>0.15</min><max>25</max></range><noise><type>gaussian</type><mean>0</mean><stddev>0.015</stddev></noise></lidar>
+    </sensor></gazebo>
+  </xacro:if>
+  <!-- 3D lidar: like Livox Mid-360 hanging upside down, 200 000 points per second. The real one has an irregular pattern -->
+  <xacro:if value="${active in ('all', 'lidar3d')}">
+    <gazebo reference="lidar3d_link"><sensor name="lidar3d" type="gpu_lidar">
+      <always_on>true</always_on><update_rate>10</update_rate><topic>/sim/lidar3d</topic><gz_frame_id>lidar3d_link</gz_frame_id>
+      <lidar><scan><horizontal><samples>500</samples><min_angle>-3.14159</min_angle><max_angle>3.12902</max_angle></horizontal><vertical><samples>40</samples><min_angle>-0.9076</min_angle><max_angle>0.1222</max_angle></vertical></scan>
+        <range><min>0.1</min><max>40</max></range><noise><type>gaussian</type><mean>0</mean><stddev>0.02</stddev></noise></lidar>
+    </sensor></gazebo>
+  </xacro:if>
+  <gazebo reference="imu_link"><sensor name="imu" type="imu">
+    <always_on>true</always_on><update_rate>100</update_rate><topic>/sim/imu</topic><gz_frame_id>imu_link</gz_frame_id>
+    <imu><angular_velocity><x><noise type="gaussian"><mean>0</mean><stddev>0.002</stddev><bias_mean>0.004</bias_mean><bias_stddev>0.001</bias_stddev></noise></x><y><noise type="gaussian"><mean>0</mean><stddev>0.002</stddev><bias_mean>0.004</bias_mean><bias_stddev>0.001</bias_stddev></noise></y><z><noise type="gaussian"><mean>0</mean><stddev>0.002</stddev><bias_mean>0.004</bias_mean><bias_stddev>0.001</bias_stddev></noise></z></angular_velocity>
+      <linear_acceleration><x><noise type="gaussian"><mean>0</mean><stddev>0.02</stddev><bias_mean>0.02</bias_mean><bias_stddev>0.005</bias_stddev></noise></x><y><noise type="gaussian"><mean>0</mean><stddev>0.02</stddev><bias_mean>0.02</bias_mean><bias_stddev>0.005</bias_stddev></noise></y><z><noise type="gaussian"><mean>0</mean><stddev>0.02</stddev><bias_mean>0.02</bias_mean><bias_stddev>0.005</bias_stddev></noise></z></linear_acceleration></imu>
+  </sensor></gazebo>
+
+  <!-- contact sensors for tests: body, sensors and arm, not the wheels, casters and fingers, which must touch things -->
+  <gazebo reference="base_link"><sensor name="base_link_contact" type="contact"><always_on>true</always_on><update_rate>50</update_rate>
+    <contact><collision>base_footprint_fixed_joint_lump__bumper_collision</collision><collision>base_footprint_fixed_joint_lump__shell_collision_1</collision><collision>base_footprint_fixed_joint_lump__deck_collision_2</collision><collision>base_footprint_fixed_joint_lump__case_collision_7</collision><collision>base_footprint_fixed_joint_lump__case_collision_8</collision><collision>base_footprint_fixed_joint_lump__case_collision_9</collision><collision>base_footprint_fixed_joint_lump__post_collision_10</collision><collision>base_footprint_fixed_joint_lump__case_collision_10</collision><collision>base_footprint_fixed_joint_lump__post_collision_11</collision><topic>/rbi_bot/contacts</topic></contact></sensor></gazebo>
+  <gazebo reference="arm_link1"><sensor name="arm_link1_contact" type="contact"><always_on>true</always_on><update_rate>50</update_rate>
+    <contact><collision>arm_link1_collision</collision><topic>/rbi_bot/contacts</topic></contact></sensor></gazebo>
+  <gazebo reference="arm_link2"><sensor name="arm_link2_contact" type="contact"><always_on>true</always_on><update_rate>50</update_rate>
+    <contact><collision>arm_link2_collision</collision><topic>/rbi_bot/contacts</topic></contact></sensor></gazebo>
+  <gazebo reference="arm_link3"><sensor name="arm_link3_contact" type="contact"><always_on>true</always_on><update_rate>50</update_rate>
+    <contact><collision>arm_link3_collision</collision><collision>arm_link3_collision_1</collision><topic>/rbi_bot/contacts</topic></contact></sensor></gazebo>
+  <gazebo><self_collide>true</self_collide></gazebo>
+  <gazebo>
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint><right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>${cal['wheels']['separation']}</wheel_separation><wheel_radius>${cal['wheels']['radius']}</wheel_radius>
+      <!-- a little above the safety node limits, so braking from 0.8 m/s takes about 0.5 s -->
+      <max_linear_acceleration>1.5</max_linear_acceleration><min_linear_acceleration>-1.5</min_linear_acceleration>
+      <max_angular_acceleration>2.0</max_angular_acceleration><min_angular_acceleration>-2.0</min_angular_acceleration>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <topic>/cmd_vel_out</topic><odom_topic>/sim/wheel_odom</odom_topic><tf_topic>/sim/wheel_tf</tf_topic>
+      <frame_id>odom</frame_id><child_frame_id>base_footprint</child_frame_id>
+    </plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/joint_states</topic>
+    </plugin>
+    <!-- true pose, only for tests -->
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>world</odom_frame><robot_base_frame>base_footprint</robot_base_frame>
+      <odom_topic>/ground_truth</odom_topic><tf_topic>/ground_truth_tf</tf_topic><odom_publish_frequency>50</odom_publish_frequency><dimensions>3</dimensions>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>arm_joint1</joint_name><topic>/arm_joint1/cmd_pos</topic>
+      <use_velocity_commands>true</use_velocity_commands><p_gain>6.0</p_gain><cmd_max>0.8</cmd_max>
+      <initial_position>0.0</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>arm_joint2</joint_name><topic>/arm_joint2/cmd_pos</topic>
+      <use_velocity_commands>true</use_velocity_commands><p_gain>6.0</p_gain><cmd_max>0.8</cmd_max>
+      <initial_position>-1.1</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>arm_joint3</joint_name><topic>/arm_joint3/cmd_pos</topic>
+      <use_velocity_commands>true</use_velocity_commands><p_gain>6.0</p_gain><cmd_max>0.8</cmd_max>
+      <initial_position>0.4</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>arm_joint4</joint_name><topic>/arm_joint4/cmd_pos</topic>
+      <use_velocity_commands>true</use_velocity_commands><p_gain>6.0</p_gain><cmd_max>0.8</cmd_max>
+      <initial_position>-0.1</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>finger_front_joint</joint_name><topic>/finger_front_joint/cmd_pos</topic>
+      <p_gain>1500</p_gain><i_gain>0</i_gain><d_gain>36</d_gain><cmd_max>40</cmd_max><cmd_min>-40</cmd_min>
+      <initial_position>0.0</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>finger_rear_joint</joint_name><topic>/finger_rear_joint/cmd_pos</topic>
+      <p_gain>1500</p_gain><i_gain>0</i_gain><d_gain>36</d_gain><cmd_max>40</cmd_max><cmd_min>-40</cmd_min>
+      <initial_position>0.0</initial_position>
+    </plugin>
+  </gazebo>
+</robot>

@@ -1,0 +1,43 @@
+# RTAB-Map with the 3D lidar only: scans are laid over each other (ICP). Its own parameters are written as text.
+rtabmap:
+  ros__parameters:
+    subscribe_depth: false
+    subscribe_rgb: false
+    subscribe_scan: false
+    subscribe_scan_cloud: true
+    approx_sync: true
+    topic_queue_size: 10
+    sync_queue_size: 10
+    qos_scan: 2
+    wait_for_transform: 0.3
+    Rtabmap/DetectionRate: "2"
+    Kp/MaxFeatures: "-1"                   # no pictures
+    Reg/Strategy: "1"                      # match scans
+    Reg/Force3DoF: "true"                  # flat floor
+    RGBD/LinearUpdate: "0.1"
+    RGBD/AngularUpdate: "0.1"
+    RGBD/NeighborLinkRefining: "false"     # wheels and IMU are more exact between two scans
+    RGBD/ProximityBySpace: "true"          # recognises places by position, then checks them with the scan
+    RGBD/ProximityMaxGraphDepth: "0"       # also after a long way round
+    RGBD/ProximityPathMaxNeighbors: "1"
+    RGBD/OptimizeMaxError: "3.0"
+    RGBD/CreateOccupancyGrid: "true"
+    Mem/NotLinkedNodesKept: "false"
+    Icp/VoxelSize: "0.1"
+    Icp/PointToPlane: "false"              # tested on a 96 m tour: 10 cm largest error, with planes 15 cm
+    Icp/Iterations: "15"
+    Icp/Epsilon: "0.001"
+    Icp/MaxCorrespondenceDistance: "0.6"
+    Icp/MaxTranslation: "0.8"
+    Icp/OutlierRatio: "0.7"
+    Icp/CorrespondenceRatio: "0.15"        # part of the points that must fit; doubled when compared with older places
+    Grid/Sensor: "0"                       # lidar
+    Grid/3D: "false"
+    Grid/CellSize: "0.05"
+    Grid/RangeMax: "8.0"
+    Grid/RayTracing: "true"                # clears places that vehicles have left
+    Grid/NormalsSegmentation: "false"
+    Grid/MaxGroundHeight: "0.08"           # an empty pallet is 0.15 m high
+    Grid/MaxObstacleHeight: "1.6"          # rbi_bot is 1.31 m high
+    Grid/NoiseFilteringRadius: "0.2"
+    Grid/NoiseFilteringMinNeighbors: "3"

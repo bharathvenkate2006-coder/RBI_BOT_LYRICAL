@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>rbi_bot_arm</name>
+  <version>0.1.0</version>
+  <description>rbi_bot arm and gripper: ros2_control, MoveIt and picking. Every command goes through the safety node.</description>
+  <maintainer email="maintainer@example.com">Bharath V</maintainer>
+  <license>Apache-2.0</license>
+  <author>Bharath V</author>
+  <author>Ilamthi M</author>
+  <author>Roopini M S</author>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>hardware_interface</depend>
+  <depend>pluginlib</depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_lifecycle</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <exec_depend>rbi_bot_description</exec_depend>
+  <exec_depend>rbi_bot_base</exec_depend>
+  <exec_depend>controller_manager</exec_depend>
+  <exec_depend>joint_trajectory_controller</exec_depend>
+  <exec_depend>moveit_ros_move_group</exec_depend>
+  <exec_depend>moveit_planners_ompl</exec_depend>
+  <exec_depend>moveit_simple_controller_manager</exec_depend>
+  <exec_depend>moveit_msgs</exec_depend>
+  <exec_depend>control_msgs</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

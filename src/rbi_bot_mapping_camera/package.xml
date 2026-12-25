@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>rbi_bot_mapping_camera</name>
+  <version>0.1.0</version>
+  <description>rbi_bot mapping system 1 of 3: RGB-D camera only, no lidar, with RTAB-Map</description>
+  <maintainer email="maintainer@example.com">Bharath V</maintainer>
+  <license>Apache-2.0</license>
+  <author>Bharath V</author>
+  <author>Ilamthi M</author>
+  <author>Roopini M S</author>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>rbi_bot_navigation</exec_depend>
+  <exec_depend>rbi_bot_laptop</exec_depend>
+  <exec_depend>rtabmap_slam</exec_depend>
+  <exec_depend>rtabmap_util</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

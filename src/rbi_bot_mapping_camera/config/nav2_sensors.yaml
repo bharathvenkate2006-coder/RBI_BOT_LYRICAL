@@ -1,0 +1,47 @@
+# Obstacles for Nav2 from the camera only
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      obstacles: &camera
+        plugin: nav2_costmap_2d::VoxelLayer
+        origin_z: 0.0
+        z_resolution: 0.1
+        z_voxels: 16
+        mark_threshold: 0
+        observation_sources: mark clear mark_rear clear_rear
+        mark:                              # anything 9 cm to 1.55 m above the floor
+          topic: /camera/points
+          data_type: PointCloud2
+          marking: true
+          clearing: false
+          min_obstacle_height: 0.09
+          max_obstacle_height: 1.55
+          obstacle_max_range: 5.0
+        clear:                             # rays that reach the floor clear old marks
+          topic: /camera/points
+          data_type: PointCloud2
+          marking: false
+          clearing: true
+          min_obstacle_height: -0.3
+          max_obstacle_height: 2.5
+          raytrace_max_range: 6.0
+        mark_rear:                              # anything 9 cm to 1.55 m above the floor
+          topic: /camera_rear/points
+          data_type: PointCloud2
+          marking: true
+          clearing: false
+          min_obstacle_height: 0.09
+          max_obstacle_height: 1.55
+          obstacle_max_range: 5.0
+        clear_rear:                             # rays that reach the floor clear old marks
+          topic: /camera_rear/points
+          data_type: PointCloud2
+          marking: false
+          clearing: true
+          min_obstacle_height: -0.3
+          max_obstacle_height: 2.5
+          raytrace_max_range: 6.0
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      obstacles: *camera

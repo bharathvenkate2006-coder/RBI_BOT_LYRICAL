@@ -1,0 +1,30 @@
+<!-- New path twice per second, because vehicles do not wait for rbi_bot. If no new path is found, rbi_bot goes on with the last one:
+     only while FollowPath runs does it avoid vehicles. Waiting, spinning and backing up do not look at moving vehicles,
+     so they are short and come only when FollowPath itself gives up. -->
+<root BTCPP_format="4" main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <RecoveryNode number_of_retries="12" name="NavigateRecovery">
+      <PipelineSequence name="NavigateWithReplanning">
+        <RateController hz="2.0">
+          <Fallback name="NewPathOrLastOne">
+            <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+            <AlwaysSuccess/>
+          </Fallback>
+        </RateController>
+        <RecoveryNode number_of_retries="1" name="FollowPath">
+          <FollowPath path="{path}" controller_id="FollowPath"/>
+          <ClearEntireCostmap name="ClearLocalCostmap-Context" service_name="local_costmap/clear_entirely_local_costmap"/>
+        </RecoveryNode>
+      </PipelineSequence>
+      <ReactiveFallback name="RecoveryFallback">
+        <GoalUpdated/>
+        <RoundRobin name="RecoveryActions">
+          <ClearEntireCostmap name="ClearGlobalCostmap" service_name="global_costmap/clear_entirely_global_costmap"/>
+          <Spin spin_dist="0.8"/>
+          <ClearEntireCostmap name="ClearGlobalCostmapAgain" service_name="global_costmap/clear_entirely_global_costmap"/>
+          <BackUp backup_dist="0.30" backup_speed="0.15"/>
+        </RoundRobin>
+      </ReactiveFallback>
+    </RecoveryNode>
+  </BehaviorTree>
+</root>

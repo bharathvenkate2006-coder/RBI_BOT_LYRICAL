@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!-- Made by generate_warehouse.py. Moved by traffic_node.py; it hovers a little, so gravity is off. -->
+<sdf version="1.8">
+  <model name="tugger_cart">
+    <link name="body">
+      <gravity>false</gravity>
+      <inertial><pose>0 0 0.56 0 0 0</pose><mass>200</mass><inertia><ixx>94.29</ixx><iyy>121.13</iyy><izz>48.17</izz></inertia></inertial>
+      <visual name="v"><geometry><mesh><uri>model://rbi_bot_warehouse/meshes/tugger_cart.obj</uri></mesh></geometry></visual>
+      <collision name="c0"><pose>0 0 0.6 0 0 0</pose><geometry><box><size>1.5 0.8 1.04</size></box></geometry></collision>
+    </link>
+    <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+      <topic>/traffic/tugger_cart/cmd_vel</topic>
+    </plugin>
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>world</odom_frame><robot_base_frame>tugger_cart</robot_base_frame>
+      <odom_topic>/traffic/tugger_cart/pose</odom_topic><tf_topic>/traffic/tugger_cart/tf</tf_topic><odom_publish_frequency>20</odom_publish_frequency>
+    </plugin>
+  </model>
+</sdf>

@@ -1,0 +1,9 @@
+# The one file with measured values of rbi_bot. On the real robot: measure, write here, rebuild.
+# Positions in metres from base_link (on the floor, middle of the robot): x forward, y left, z up.
+# Angles in radians: roll, pitch (positive looks down), yaw.
+camera:  {xyz: [0.490, 0.0, 0.290], rpy: [0.0, 0.15, 0.0]}     # colour lens of the RGB-D camera
+camera_rear: {xyz: [-0.490, 0.0, 0.290], rpy: [0.0, 0.15, 3.14159]}   # optional small depth camera looking back
+lidar2d: {xyz: [-0.420, 0.280, 0.430], rpy: [0.0, 0.0, 0.0]}   # height of the scan plane. Back left corner of the deck: the arm hides only a narrow strip
+lidar3d: {xyz: [-0.350, 0.0, 1.250], rpy: [0.0, 0.0, 0.0]}     # optical centre. The real one hangs upside down: roll 3.1416
+imu:     {xyz: [0.0, 0.0, 0.150], rpy: [0.0, 0.0, 0.0]}
+wheels:  {radius: 0.12, separation: 0.6312}

@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(rbi_bot_exploration NONE)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY launch DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/explore.py scripts/planning.py DESTINATION lib/${PROJECT_NAME})
+ament_package()

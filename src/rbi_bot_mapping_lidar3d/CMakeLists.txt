@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(rbi_bot_mapping_lidar3d NONE)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY launch config DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/moving_lidar3d.py DESTINATION lib/${PROJECT_NAME})
+ament_package()

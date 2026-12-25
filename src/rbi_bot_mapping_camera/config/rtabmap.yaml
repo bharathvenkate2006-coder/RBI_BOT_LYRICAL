@@ -1,0 +1,36 @@
+# RTAB-Map with the RGB-D camera only. Its own parameters are written as text.
+rtabmap:
+  ros__parameters:
+    subscribe_depth: true
+    subscribe_scan: false
+    subscribe_scan_cloud: false
+    approx_sync: false                     # only colour and depth of exactly the same moment
+    sync_queue_size: 30
+    topic_queue_size: 30
+    qos_image: 2
+    qos_camera_info: 2
+    wait_for_transform: 0.3
+    Rtabmap/DetectionRate: "2"
+    Reg/Strategy: "0"                      # match pictures
+    Reg/Force3DoF: "true"                  # flat floor
+    Vis/MinInliers: "25"                   # racks look alike: ask for more matching points than normal (20)
+    Vis/MaxFeatures: "1500"
+    Vis/MaxDepth: "0"                      # use far features as well: most detail of a big hall is far away
+    Kp/MaxDepth: "0"
+    RGBD/LinearUpdate: "0.1"
+    RGBD/AngularUpdate: "0.1"
+    RGBD/OptimizeMaxError: "2.0"           # reject a match that bends the path more than the odometry allows
+    RGBD/ProximityBySpace: "true"
+    RGBD/CreateOccupancyGrid: "true"
+    Mem/NotLinkedNodesKept: "false"
+    Grid/Sensor: "1"                       # depth image
+    Grid/3D: "false"
+    Grid/CellSize: "0.05"
+    Grid/RangeMax: "5.0"
+    Grid/RayTracing: "true"                # clears places that vehicles have left
+    Grid/NormalsSegmentation: "false"
+    Grid/MaxGroundHeight: "0.08"           # an empty pallet is 0.15 m high
+    Grid/MaxObstacleHeight: "1.6"          # rbi_bot is 1.31 m high
+    Grid/DepthDecimation: "4"
+    Grid/NoiseFilteringRadius: "0.15"
+    Grid/NoiseFilteringMinNeighbors: "4"

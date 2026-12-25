@@ -1,0 +1,159 @@
+# Nav2 for rbi_bot, shared by the three mapping systems. Each system adds its own obstacle sources
+# in <its package>/config/nav2_sensors.yaml.
+# Footprint: base 0.96 x 0.70 m plus the cameras, which stick out a little.
+bt_navigator:
+  ros__parameters:
+    global_frame: map
+    robot_base_frame: base_footprint
+    odom_topic: /odom
+
+controller_server:
+  ros__parameters:
+    controller_frequency: 20.0
+    failure_tolerance: 1.0
+    enable_stamped_cmd_vel: false       # rbi_bot uses Twist without a time everywhere
+    path_handler_plugins: [PathHandler]
+    PathHandler: {plugin: "nav2_controller::FeasiblePathHandler", prune_distance: 2.8}
+    odom_topic: /odom
+    progress_checker_plugin: progress_checker
+    goal_checker_plugins: [goal_checker]
+    controller_plugins: [FollowPath]
+    progress_checker:
+      plugin: nav2_controller::SimpleProgressChecker
+      required_movement_radius: 0.3
+      movement_time_allowance: 12.0
+    goal_checker:
+      plugin: nav2_controller::SimpleGoalChecker
+      xy_goal_tolerance: 0.15
+      yaw_goal_tolerance: 0.20
+      stateful: true
+    FollowPath:
+      plugin: nav2_mppi_controller::MPPIController
+      motion_model: diff_drive
+      diff_drive: {plugin: "mppi::DiffDriveMotionModel"}
+      time_steps: 60             # 3 s ahead, as far as vehicles are predicted
+      model_dt: 0.05
+      batch_size: 1000
+      iteration_count: 1
+      temperature: 0.3
+      gamma: 0.015
+      vx_max: 0.8
+      vx_min: -0.35
+      vy_max: 0.0
+      wz_max: 0.8
+      vx_std: 0.25
+      vy_std: 0.0
+      wz_std: 0.4
+      prune_distance: 2.8
+      transform_tolerance: 0.2
+      visualize: false
+      critics: [MovingCritic, ConstraintCritic, CostCritic, GoalCritic, GoalAngleCritic, PathAlignCritic, PathFollowCritic, PathAngleCritic, PreferForwardCritic]
+      MovingCritic: {enabled: true, hit_gap: 0.20, wish_gap: 0.80, hit_cost: 400.0, wish_cost: 60.0}   # own plugin, vehicles in time
+      ConstraintCritic: {enabled: true, cost_power: 1, cost_weight: 4.0}
+      CostCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 3.81
+        critical_cost: 300.0
+        consider_footprint: true
+        collision_cost: 1000000.0
+        near_goal_distance: 1.0
+      GoalCritic: {enabled: true, cost_power: 1, cost_weight: 5.0, threshold_to_consider: 1.4}
+      GoalAngleCritic: {enabled: true, cost_power: 1, cost_weight: 3.0, threshold_to_consider: 0.5}
+      PathAlignCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 10.0
+        max_path_occupancy_ratio: 0.05
+        trajectory_point_step: 3
+        threshold_to_consider: 0.5
+        offset_from_furthest: 20
+        use_path_orientations: false
+      PathFollowCritic: {enabled: true, cost_power: 1, cost_weight: 5.0, offset_from_furthest: 5, threshold_to_consider: 1.4}
+      PathAngleCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 2.0
+        offset_from_furthest: 4
+        threshold_to_consider: 0.5
+        max_angle_to_furthest: 1.0
+        forward_preference: true
+      PreferForwardCritic: {enabled: true, cost_power: 1, cost_weight: 5.0, threshold_to_consider: 0.5}
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      global_frame: odom
+      robot_base_frame: base_footprint
+      footprint: "[[0.51,0.36],[0.51,-0.36],[-0.51,-0.36],[-0.51,0.36]]"
+      rolling_window: true
+      width: 9
+      height: 9
+      resolution: 0.05
+      update_frequency: 10.0
+      publish_frequency: 5.0           # the vehicle guard (dodge.py) needs the walls from it
+      always_send_full_costmap: true
+      plugins: [obstacles, moving, inflation]
+      moving: {plugin: "rbi_bot_navigation::MovingLayer", horizon: 0.0}    # only where vehicles are now; MovingCritic looks ahead
+      inflation:
+        plugin: nav2_costmap_2d::InflationLayer
+        cost_scaling_factor: 2.5
+        inflation_radius: 1.0
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      global_frame: map
+      robot_base_frame: base_footprint
+      footprint: "[[0.51,0.36],[0.51,-0.36],[-0.51,-0.36],[-0.51,0.36]]"
+      rolling_window: true       # moves with the robot, so goals outside the map so far are allowed
+      width: 126
+      height: 126
+      resolution: 0.1
+      update_frequency: 3.0
+      publish_frequency: 0.5
+      track_unknown_space: true
+      plugins: [map_layer, obstacles, moving, inflation]
+      map_layer:
+        plugin: nav2_costmap_2d::StaticLayer
+        map_topic: /map
+        map_subscribe_transient_local: true
+      moving: {plugin: "rbi_bot_navigation::MovingLayer", horizon: 5.0, margin: 0.6, soon_cost: 245, late_cost: 100}
+      inflation:
+        plugin: nav2_costmap_2d::InflationLayer
+        cost_scaling_factor: 2.0
+        inflation_radius: 1.4
+
+planner_server:
+  ros__parameters:
+    planner_plugins: [GridBased]
+    expected_planner_frequency: 2.0
+    GridBased:
+      plugin: "nav2_navfn_planner::NavfnPlanner"
+      tolerance: 0.5
+      use_astar: false           # A* often found no path on maps with moving vehicles where this one does
+      allow_unknown: true
+
+behavior_server:
+  ros__parameters:
+    enable_stamped_cmd_vel: false
+    global_frame: odom
+    robot_base_frame: base_footprint
+    behavior_plugins: [spin, backup, wait]
+    spin: {plugin: "nav2_behaviors::Spin"}
+    backup: {plugin: "nav2_behaviors::BackUp"}
+    wait: {plugin: "nav2_behaviors::Wait"}
+    max_rotational_vel: 0.8
+    min_rotational_vel: 0.3
+    rotational_acc_lim: 1.5
+
+velocity_smoother:
+  ros__parameters:
+    enable_stamped_cmd_vel: false
+    smoothing_frequency: 20.0
+    feedback: OPEN_LOOP
+    odom_topic: /odom
+    max_velocity: [0.8, 0.0, 0.8]
+    min_velocity: [-0.35, 0.0, -0.8]
+    max_accel: [0.8, 0.0, 2.0]
+    max_decel: [-1.5, 0.0, -2.0]

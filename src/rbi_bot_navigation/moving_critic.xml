@@ -1,0 +1,5 @@
+<library path="moving_critic">
+  <class type="mppi::critics::MovingCritic" base_class_type="mppi::critics::CriticFunction">
+    <description>Compares each candidate movement with where the moving vehicles will be at the same moment</description>
+  </class>
+</library>

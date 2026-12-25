@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>rbi_bot_exploration</name>
+  <version>0.1.0</version>
+  <description>rbi_bot explores an unknown building by itself, returns to its start and leaves the saved map</description>
+  <maintainer email="maintainer@example.com">Bharath V</maintainer>
+  <license>Apache-2.0</license>
+  <author>Bharath V</author>
+  <author>Ilamthi M</author>
+  <author>Roopini M S</author>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>rbi_bot_navigation</exec_depend>
+  <exec_depend>nav2_msgs</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>visualization_msgs</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-scipy</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

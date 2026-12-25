@@ -1,0 +1,5 @@
+<library path="moving_layer">
+  <class type="rbi_bot_navigation::MovingLayer" base_class_type="nav2_costmap_2d::Layer">
+    <description>Moving vehicles now (lethal) and where they will be in the next seconds (expensive)</description>
+  </class>
+</library>

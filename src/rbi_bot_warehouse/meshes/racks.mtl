@@ -1,0 +1,193 @@
+newmtl upright
+Ka 0.050 0.270 0.330
+Kd 0.050 0.270 0.330
+Ks 0.05 0.05 0.05
+Ns 10
+
+newmtl beam
+Ka 0.930 0.420 0.080
+Kd 0.930 0.420 0.080
+Ks 0.05 0.05 0.05
+Ns 10
+
+newmtl deck
+Ka 0.620 0.640 0.660
+Kd 0.620 0.640 0.660
+Ks 0.05 0.05 0.05
+Ns 10
+
+newmtl hazard
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd hazard.png
+
+newmtl sign_A1
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_A1.png
+
+newmtl sign_A2
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_A2.png
+
+newmtl sign_B1
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_B1.png
+
+newmtl sign_B2
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_B2.png
+
+newmtl sign_C1
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_C1.png
+
+newmtl sign_C2
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_C2.png
+
+newmtl sign_D1
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_D1.png
+
+newmtl sign_D2
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_D2.png
+
+newmtl sign_E1
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_E1.png
+
+newmtl sign_E2
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_E2.png
+
+newmtl sign_F1
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_F1.png
+
+newmtl sign_F2
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_F2.png
+
+newmtl sign_G1
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_G1.png
+
+newmtl sign_G2
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_G2.png
+
+newmtl sign_H1
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_H1.png
+
+newmtl sign_H2
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_H2.png
+
+newmtl sign_J1
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_J1.png
+
+newmtl sign_J2
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_J2.png
+
+newmtl sign_K1
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_K1.png
+
+newmtl sign_K2
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_K2.png
+
+newmtl sign_L1
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_L1.png
+
+newmtl sign_L2
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_L2.png
+
+newmtl sign_M1
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_M1.png
+
+newmtl sign_M2
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 5
+map_Kd sign_M2.png
+

@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(rbi_bot_laptop NONE)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY launch config worlds DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/teleop.py scripts/base_test.py scripts/traffic_test.py scripts/collision_monitor.py scripts/sensor_noise.py scripts/sensors_test.py scripts/navigation_test.py scripts/exploration_test.py scripts/arm_test.py DESTINATION lib/${PROJECT_NAME})
+ament_environment_hooks(env-hooks/local_only.sh env-hooks/local_only.dsv)
+ament_package()
